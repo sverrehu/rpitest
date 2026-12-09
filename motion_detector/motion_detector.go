@@ -44,6 +44,7 @@ func (m *MotionDetector) IsMotion(img image.Image) bool {
 			oldGray := m.prevImg.Pix[(y*m.prevImg.Stride)+x]
 			newGray := newImg.Pix[(y*newImg.Stride)+x]
 			absDiff := abs(int(oldGray) - int(newGray))
+			// absDiffPct := math.Abs(100 * (float64(newGray) - float64(oldGray)) / float64(oldGray))
 			if absDiff > m.noiseThreshold {
 				//fmt.Println("absDiff", absDiff)
 				numChanged++
